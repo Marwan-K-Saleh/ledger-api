@@ -27,7 +27,12 @@ public Account(String ownerName, String currency){
     this.currency = currency;
     this.balance = 0;
 }
-
+public void deposit(long amount){
+    if (amount <= 0){
+        throw new IllegalArgumentException("Deposit amount must be positive");
+    }
+    this.balance += amount;
+}
 
 public UUID getId() { return id; }
 public String getOwnerName() { return ownerName; }
